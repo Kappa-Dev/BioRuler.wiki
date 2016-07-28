@@ -12,7 +12,7 @@ The `BioPAXModel` class is a wrapper around the Paxtools object representing the
 
 The `BioPAXModel` class incapsulates the methods for accessing data from BioPAX, and mining the information that we are interested in. It also includes the `load` method which takes as an input path to the BioPAX file in OWL format and reads out the data into the model.
 
-List of methods available:
+List of the methods available:
 - `load(self, filename)`
 - `is_protein_family(self, reference_id)`
 - `is_complex_family(self, complex_id)`
