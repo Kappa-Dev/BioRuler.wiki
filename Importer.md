@@ -34,7 +34,7 @@ List of the methods available:
 
 
 ## BioPAXImporter
-An instance of the `BioPAXImporter` class is initialised with the meta-model and the `BioPAXModel` object.
+An instance of the `BioPAXImporter` class is initialised with the meta-model (see [`metamodels.py`](https://github.com/Kappa-Dev/BioRuler/blob/master/bioruler/library/metamodels.py)) and the `BioPAXModel` object.
 
 
 Example of usage:
@@ -44,3 +44,9 @@ from bioruler.library.importers import BioPAXImporter
 a = BioPAXImporter()
 action_graph, nuggets = a.import_model("<path_to_your_biopax_file>.owl")
 ```
+
+Method `import_model` of the `BioPAXImporter` class performs the following sequence of actions:
+
+1. Load the `BioPAXModel` from the specified path. 
+2. Collect the agents (returns a dictionary with the agents ids collected with the keys: `"proteins"`, `"protein_families"`, `"small_molecules"`, `"small_molecule_families"`, `"complexes"`, `"complex_families"`
+3. Collect the actions
