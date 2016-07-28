@@ -4,6 +4,9 @@ Currently, the [**BioPAX**](http://biopax.org/) importer is implemented, and in 
 
 # BioPAX Importer
 
+An instance of the `BioPAXImporter` class is initialised with the meta-model and the BioPAX data model (see Paxtools docs: )
+
+
 Example of usage:
 ```
 from bioruler.library.importers import BioPAXImporter
