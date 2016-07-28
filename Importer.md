@@ -53,7 +53,7 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 
 # KappaImporter
 
-## Usage :
+## Usage
 
 Uncompile method
 ```
