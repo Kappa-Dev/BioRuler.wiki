@@ -55,7 +55,7 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 
 ## Usage :
 
-Signature : 
+Uncompile method
 ```
 KappaImporter.uncompile(files, 
                         parser="bioruler/library/kappa_to_graph.byte", 
