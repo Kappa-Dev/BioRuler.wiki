@@ -2,3 +2,12 @@ The _importer_ converts data from the specific input format to a graph typed by 
 
 Currently, the [**BioPAX**](http://biopax.org/) importer is implemented, and in the future, we would like to implement such an import from other standard biological data formats and from biological data described with natural language (using NLP techniques).
 
+# BioPAX Importer
+
+Example of usage:
+```
+from bioruler.library.importers import BioPAXImporter
+
+a = BioPAXImporter()
+action_graph, nuggets = a.import_model("<path_to_your_biopax_file>.owl")
+```
