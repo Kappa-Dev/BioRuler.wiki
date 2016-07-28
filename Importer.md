@@ -53,13 +53,7 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 
 # KappaImporter
 
-Usage :
-
-```
-from bioruler.library.importers import KappaImporter
-
-action_graph, nuggets_list =  KappaImporter.uncompile(<list_of_files>)
-```
+## Usage :
 
 Signature : 
 ```
@@ -69,7 +63,16 @@ KappaImporter.uncompile(files,
                         del_out=True, 
                         list_=True) 
 ```
+* files : list of files to parse
 * parser : path to the parser we want to use
 * out : path of output files needed for the import
 * del_out : if True, automatically delete created files before returning
 * list_ : if True, return a list of nuggets else return a single graph containing the nuggets
+
+Example
+
+```
+from bioruler.library.importers import KappaImporter
+
+action_graph, nuggets_list =  KappaImporter.uncompile(["tests.ka"])
+```
