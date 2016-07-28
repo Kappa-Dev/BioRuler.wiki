@@ -61,7 +61,14 @@ from bioruler.library.importers import KappaImporter
 action_graph, nuggets_list =  KappaImporter.uncompile(<list_of_files>)
 ```
 
-Signature : ```KappaImporter.uncompile(files, parser="bioruler/library/kappa_to_graph.byte", out="out", del_out=True, list_=True) ```
+Signature : 
+```
+KappaImporter.uncompile(files, 
+                        parser="bioruler/library/kappa_to_graph.byte", 
+                        out="out", 
+                        del_out=True, 
+                        list_=True) 
+```
 * parser : path to the parser we want to use
 * out : path of output files needed for the import
 * del_out : if True, automatically delete created files before returning
