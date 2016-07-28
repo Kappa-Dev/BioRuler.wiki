@@ -23,7 +23,7 @@ List of the methods available:
 - `protein_reference_to_node(self, protein_reference_id)` - Convert protein reference data to node extracting all the information of our interest: unified reference (for example UniProtID), name, cellular location.
 - `region_to_node(self, region_feature_id)` - Convert region data to node extracting the start position and the end position of the region.
 - `residue_to_node(self, residue_id, protein_id=None)` - Convert residue data to node extracting the location of the residue and trying to resolve the amono acid one letter code.
-- `flag_to_node(self, flag_id, protein_id=None)` - 
+- `flag_to_node(self, flag_id, protein_id=None)` - Convert state flag data to node (create the state node and add as an attribute the name of the flag and the set of possible values 0 and 1. For example, attribute of the state flag node is 'ubiquitinylated lysine': [0, 1] - here we do not create the residue node as we do now know the location of the residue).
 - `family_reference_to_node(self, family_reference_id)`
 - `small_molecule_to_node(self, small_molecule_id)`
 - `complex_to_node(self, complex_id)`
