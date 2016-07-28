@@ -23,13 +23,13 @@ List of the methods available:
 - `protein_reference_to_node(self, protein_reference_id)` - Convert protein reference data to node extracting all the information of our interest: unified reference (for example UniProtID), name, cellular location.
 - `region_to_node(self, region_feature_id)` - Convert region data to node extracting the start position and the end position of the region.
 - `residue_to_node(self, residue_id, protein_id=None)` - Convert residue data to node extracting the location of the residue and trying to resolve the amono acid one letter code.
-- `flag_to_node(self, flag_id, protein_id=None)` - Convert state flag data to node (create the state node and add as an attribute the name of the flag and the set of possible values 0 and 1. For example, attribute of the state flag node is 'ubiquitinylated lysine': [0, 1] - here we do not create the residue node as we do now know the location of the residue).
-- `family_reference_to_node(self, family_reference_id)`
-- `small_molecule_to_node(self, small_molecule_id)`
-- `complex_to_node(self, complex_id)`
-- `modification_to_node(self, reaction_id, target)`
-- `get_modifications(self, physical_entities)`
-- `residue_in_region(self, residue_id, region_id)`
+- `flag_to_node(self, flag_id, protein_id=None)` - Convert state flag data to node (create the state node and add as an attribute the name of the flag and the set of possible values 0 and 1. For example, the state node with the attribute `'ubiquitinylated lysine': [0, 1]` is created as we do not know the location of the residue, therefore we cannot create the residue node).
+- `family_reference_to_node(self, family_reference_id)` - Convert family reference data to node.
+- `small_molecule_to_node(self, small_molecule_id)` - Convert small molecule data to node (we extract unified reference, name and cellular location).
+- `complex_to_node(self, complex_id)` - Convert complex data to node.
+- `modification_to_node(self, reaction_id, target)` - Convert modification data to node extracting the unified reference to the database for this reaction, direction of the reaction and the evidence
+- `get_modifications(self, physical_entities)` - Get all residues and state flags of the set of protein physical entities.
+- `residue_in_region(self, residue_id, region_id)` - Test whether residue lies in the given region.
 
 
 
