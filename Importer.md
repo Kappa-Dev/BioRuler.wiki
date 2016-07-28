@@ -13,17 +13,17 @@ The `BioPAXModel` class is a wrapper around the Paxtools object representing the
 The `BioPAXModel` class incapsulates the methods for accessing data from BioPAX, and mining the information that we are interested in. It also includes the `load` method which takes as an input path to the BioPAX file in OWL format and reads out the data into the model.
 
 List of the methods available:
-- `load(self, filename)` -- Import a BioPAX model from the file.
-- `is_protein_family(self, reference_id)`
-- `is_complex_family(self, complex_id)`
-- `is_fragment(self, protein_id)`
-- `is_flag(self, feature_id)`
-- `is_residue(self, feature_id)`
-- `is_fragment_feature(self, feature_id)`
-- `protein_reference_to_node(self, protein_reference_id)`
-- `region_to_node(self, region_feature_id)`
-- `residue_to_node(self, residue_id, protein_id=None)`
-- `flag_to_node(self, flag_id, protein_id=None)`
+- `load(self, filename)` - Import a BioPAX model from the file.
+- `is_protein_family(self, reference_id)` - Check if the protein object is a family.
+- `is_complex_family(self, complex_id)` - Check if the complex object is a family.
+- `is_fragment(self, protein_id)` - Check if the protein object is a fragment (region).
+- `is_flag(self, feature_id)` - Check if the feature (PTM) is a state flag.
+- `is_residue(self, feature_id)` - Check if the feature (PTM) is a residue.
+- `is_fragment_feature(self, feature_id)` - Check if the feature (PTM) is a fragment (region) definition.
+- `protein_reference_to_node(self, protein_reference_id)` - Convert protein reference data to node extracting all the information of our interest: unified reference (for example UniProtID), name, cellular location.
+- `region_to_node(self, region_feature_id)` - Convert region data to node extracting the start position and the end position of the region.
+- `residue_to_node(self, residue_id, protein_id=None)` - Convert residue data to node extracting the location of the residue and trying to resolve the amono acid one letter code.
+- `flag_to_node(self, flag_id, protein_id=None)` - 
 - `family_reference_to_node(self, family_reference_id)`
 - `small_molecule_to_node(self, small_molecule_id)`
 - `complex_to_node(self, complex_id)`
