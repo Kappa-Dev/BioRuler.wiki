@@ -4,7 +4,8 @@ Currently, the [**BioPAX**](http://biopax.org/) importer is implemented, and in 
 
 # BioPAX Importer
 
-An instance of the `BioPAXImporter` class is initialised with the meta-model and the BioPAX data model (see Paxtools docs: )
+An instance of the `BioPAXImporter` class is initialised with the meta-model and the BioPAX data model ([Model in Paxtools docs](https://biopax.github.io/Paxtools/4.3.1/apidocs/org/biopax/paxtools/model/Model.html)).
+
 
 
 Example of usage:
