@@ -50,3 +50,19 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 1. Load the `BioPAXModel` from the specified path. 
 2. Collect the agents (returns a dictionary with the agents ids collected with the keys: `"proteins"`, `"protein_families"`, `"small_molecules"`, `"small_molecule_families"`, `"complexes"`, `"complex_families"`
 3. Collect the actions
+
+# KappaImporter
+
+Usage :
+
+```
+from bioruler.library.importers import KappaImporter
+
+action_graph, nuggets_list =  KappaImporter.uncompile(<list_of_files>)
+```
+
+Signature : ```KappaImporter.uncompile(files, parser="bioruler/library/kappa_to_graph.byte", out="out", del_out=True, list_=True) ```
+* parser : path to the parser we want to use
+* out : path of output files needed for the import
+* del_out : if True, automatically delete created files before returning
+* list_ : if True, return a list of nuggets else return a single graph containing the nuggets
