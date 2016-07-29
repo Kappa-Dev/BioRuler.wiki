@@ -100,6 +100,21 @@ Extraction of small molecules is much more simple comparing to extraction of pro
 
 **Complexes and complex families**
 
+From the BioPAX class `Complex` we extract the complex ids, the residues of any particular complex, and its state flags, as the result we obtain the following dictionary:
+
+```
+{
+    <complex_id>: {
+         "components": <set_of_component_ids>,
+         "residues": <set_of_residue_ids>,
+         "flags": <set_of_flag_ids>
+    },
+    ...
+}
+```
+
+Complex families are extracted similarly to protein and small molecule families.
+
 ### Collection of actions
 
 **Modifications**
