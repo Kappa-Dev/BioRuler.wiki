@@ -45,11 +45,13 @@ a = BioPAXImporter()
 action_graph, nuggets = a.import_model("<path_to_your_biopax_file>.owl")
 ```
 
-Method `import_model` of the `BioPAXImporter` class performs the following sequence of actions:
+Method `import_model` of the `BioPAXImporter` class performs the following sequence of actions and returns the action graph and the list of nuggets:
 
-1. Load the `BioPAXModel` from the specified path. 
-2. Collect the agents (returns a dictionary with the agents ids collected with the keys: `"proteins"`, `"protein_families"`, `"small_molecules"`, `"small_molecule_families"`, `"complexes"`, `"complex_families"`
-3. Collect the actions
+1. Loads the `BioPAXModel` from the specified path. 
+2. Collects the agents (returns a dictionary with the agents ids collected with the keys: `"proteins"`, `"protein_families"`, `"small_molecules"`, `"small_molecule_families"`, `"complexes"`, `"complex_families"`
+3. Collects the actions (MOD, BND, BRK etc)
+4. Generates the nodes in the action graph for each type of agents
+5. Generates the nodes in the action graph for each type of actions and returns the list of graphs - nuggets (mapping between the nodes in nuggets and the nodes in the action graph is implicit, meaning that the nodes possess the same ids).
 
 # KappaImporter
 
