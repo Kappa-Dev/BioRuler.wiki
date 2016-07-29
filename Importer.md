@@ -98,7 +98,7 @@ From the data given in the instances of `ProteinReference` we can extract protei
 
 Extraction of small molecules is much more simple comparing to extraction of proteins, as small molecules do not possess any internal states. So, this method extracts the set of small molecule ids and their families (similarly to protein families).
 
-**Complexes and complex families**
+**Complexes and complex families** (`BioPAXImporter.collect_complexes`)
 
 From the BioPAX class `Complex` we extract the complex ids, the residues of any particular complex, and its state flags, as the result we obtain the following dictionary:
 
@@ -117,7 +117,7 @@ Complex families are extracted similarly to protein and small molecule families.
 
 ### Collection of actions
 
-**Modifications**
+**Modifications** (`BioPAXImporter.collect_modifications`)
 
 BioPAX represents the following chemical events of interest: biochemical reactions (`BiochemicalReaction`) and complex assemblies (`ComplexAssembly`). These events are coupled with the objects inherited from the class `Control` which describe interactions where a particular entity regulates the chemical reaction or modifies another entity. Such control interactions include catalysis and modulation.
 
@@ -125,7 +125,7 @@ An instance of the BioPAX class `Catalysis` (and `Modulation`) consists of a **c
 
 So far we extract three types of biochemical interactions:
 
-1. If the left-hand side (LHS) and the right-hand side (RHS) of the controlled chemical reaction consists only of a single physical entity, and the one on LHS and the one on RHS reference to the same protein, we say that controller modifies the state of this protein, and the modification is the difference between the state flags and residue states of the LHS and RHS.
+- If the left-hand side (LHS) and the right-hand side (RHS) of the controlled chemical reaction consists only of a single physical entity, and the one on LHS and the one on RHS reference to the same protein, we say that controller modifies the state of this protein, and the modification is the difference between the state flags and residue states of the LHS and RHS.
 
 Example:
 
@@ -138,7 +138,7 @@ RHS:  Src
 ```
 So we construct the nugget (and add the respective nodes and edges of the action graph) where complex `ER alpha/Gai/GDP/Gbeta gamma` modifies state `phospho` of the residue with `"aa": S, "loc": 419` of the protein `Src`. 
 
-2. If the LHS  and the RHS consist of the complexes whose components reference to the same entity, but possess some modifications, we say that the controller modifies the states and the residues corresponding to the ones that differ from LHS and RHS.
+- If the LHS  and the RHS consist of the complexes whose components reference to the same entity, but possess some modifications, we say that the controller modifies the states and the residues corresponding to the ones that differ from LHS and RHS.
 
 Example:
 
@@ -171,7 +171,35 @@ RHS:
 ```
 So we construct the nugget (and add the respective nodes and edges of the action graph) where protein family `PKA Family active` modifies state `phospho` of the residue with `"aa": S, "loc": 601` of the protein `CSF2RB`. 
 
-3. 
+- If the LHS  and the RHS consist of the complexes which have two components, where one of them is a small molecule, and the second - either protein, or complex, or family, and the state of the complexes on the LHS and the RHS differ, we say that controller modifies the state of the second component according to the changes from the LHS to the RHS. (We call it modification of phenomenological state)
+
+Example:
+
+```
+Controller: FAK
+       ModificationFeature: [residue modification, active]
+LHS: RhoA/GDP
+       ModificationFeature: [residue modification, inactive]
+RHS: RhoA/GTP
+       ModificationFeature: [residue modification, active]
+```
+
+From such a biochemical reaction we construct a nugget (and add the respective nodes and edges of the action graph) where active protein `FAK` modifies state `active` of the protein `RhoA`.
+
+As the result of this method the following dictionary is obtained:
+
+```
+{
+   <reaction_id>: {
+       "sources": {
+            <controller_id>: <set_of_controller_states_and_residues>,
+            ...
+        },
+       "targets": [(<modified_entity_id>, <modified_state_or_residue_id>), ...] 
+   },
+   ...
+}
+```
 
 _Extraction of other types of interactions is not implemented on the current stage._
 
