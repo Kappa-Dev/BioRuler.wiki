@@ -54,6 +54,11 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 5. Generates the nodes in the action graph for each type of actions and returns the list of graphs - nuggets (mapping between the nodes in nuggets and the nodes in the action graph is implicit, meaning that the nodes possess the same ids).
 
 ### Collection of agents
+
+**Proteins and protein families***
+***Small molecules and small molecule families***
+***Complexes and complex families***
+
 ### Collection of actions
 ### Generation of agent nodes
 ### Generation of action nodes + nugget generation
