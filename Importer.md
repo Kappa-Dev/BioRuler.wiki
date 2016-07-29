@@ -53,11 +53,11 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 4. Generates the nodes in the action graph for each type of agents
 5. Generates the nodes in the action graph for each type of actions and returns the list of graphs - nuggets (mapping between the nodes in nuggets and the nodes in the action graph is implicit, meaning that the nodes possess the same ids).
 
-### Collection of agents (`BioPAXImporter.collect_proteins`)
+### Collection of agents 
 
 We have adopted the following strategy: first, we detect all the instances of the interest (proteins, small molecules, complexes, etc.) and collect their ids into some data structures; after that we iterate through these collections of ids and generate nodes in our action graph and nuggets with the data obtained from the BioPAX description of the object with a particular id. Here we describe the first step, namely, collection of the agents.
 
-**Proteins and protein families**
+**Proteins and protein families** (`BioPAXImporter.collect_proteins`)
 
 To construct the agent nodes corresponding to the proteins in the action graph we take all the instances of the `ProteinReference` BioPAX class. With the methods available in Paxtools we are able to get all the physical entites that reference to any particular protein reference, these physical entities give us the list of all residues and state flags that the protein may possess.
 
@@ -94,7 +94,9 @@ From the data given in the instances of `ProteinReference` we can extract protei
 }
 ```
 
-**Small molecules and small molecule families**
+**Small molecules and small molecule families** (`BioPAXImporter.collect_small_molecules`)
+
+Extraction of small molecules is much more simple comparing to extraction of proteins, as small molecules do not possess any internal states. So, this method extracts the set of small molecule ids and their families (similarly to protein families).
 
 **Complexes and complex families**
 
