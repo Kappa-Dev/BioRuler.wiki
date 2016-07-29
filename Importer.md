@@ -119,6 +119,15 @@ Complex families are extracted similarly to protein and small molecule families.
 
 **Modifications**
 
+BioPAX represents the following chemical events of interest: biochemical reactions (`BiochemicalReaction`) and complex assemblies (`ComplexAssembly`). These events are coupled with the objects inherited from the class `Control` which describe interactions where a particular entity regulates the chemical reaction or modifies another entity. Such control interactions include catalysis and modulation.
+
+An instance of the BioPAX class `Catalysis` (and `Modulation`) consists of a **controller** and a **controlled reaction** where the latest is given by the left-hand side and the right-hand side. The left-hand side represents the input, and the right-hand side -- the output produced as the result of this chemical reaction. 
+
+So far we extract three types of biochemical interactions:
+
+1. If the left-hand side (LHS) and the right-hand side (RHS) of the controlled chemical reaction consists only of single physical entity, and the one on LHS and the one on RHS reference to the same protein, we say that controller modifies the state of this protein, and the modification is the difference between the state flags and residue state of the LHS and RHS.
+
+
 _Extraction of other types of interactions is not implemented on the current stage._
 
 ### Generation of agent nodes
