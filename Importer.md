@@ -62,7 +62,22 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 **Complexes and complex families**
 
 ### Collection of actions
+
+**Modifications**
+
+_Extraction of other types of interactions is not implemented on the current stage._
+
 ### Generation of agent nodes
+
+Generations of agent nodes (and structural edges between agents) is performed for each type of agent separately. For this purpose the following methods of BioPAXImporter are implemented:
+
+- `generate_proteins`
+- `generate_small_molecules`
+- `generate_complexes`
+- `generate_families`
+
+These methods take on the input an appropriate collection of ids of the entities and their structural elements (for example, residues or state flags) and with the help of BioPAX utils implemented in the `BioPAXModel` class generate the nodes and the edges of the action graph. All these methods take as an input graph object and perform its modification in-place.
+
 ### Generation of action nodes + nugget generation
 
 # KappaImporter
