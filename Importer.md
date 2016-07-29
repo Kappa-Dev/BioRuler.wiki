@@ -57,7 +57,27 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 
 **Proteins and protein families**
 
-To construct the agent nodes corresponding to the proteins in the action graph we take all the instances of the `ProteinReference` BioPAX class
+To construct the agent nodes corresponding to the proteins in the action graph we take all the instances of the `ProteinReference` BioPAX class. With the methods available in Paxtools we are able to get all the physical entites that reference to any particular protein reference, these physical entities give us the list of all residues and state flags that the protein may possess.
+
+Extracting the protein agents we construct the following dictionary consisting of ids of the objects of the interest:
+
+```
+{
+   <protein_reference_id>: {
+            "regions": {
+                 <region_id>: {
+                     "residues": <set_of_residues_ids>,
+                     "flags": <set_of_flags_id>
+                 },
+                 ...
+            },
+            "residues": <set_of_residues_ids>,
+            "flags": <set_of_flags_ids>
+   },
+   ...
+}
+```
+
 
 **Small molecules and small molecule families**
 
