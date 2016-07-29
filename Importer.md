@@ -82,7 +82,7 @@ These methods take on the input an appropriate collection of ids of the entities
 
 Generations of action nodes (and edges between agents and actions) is performed for each type of action separately as well. For this purpose the following methods of BioPAXImporter are implemented:
 
-- `generate_modification`
+- `generate_modifications`
 - _to be continued..._
 
 These methods generate the nodes and the edges from the previously extracted interaction ids and ids of the components of the interaction. Similarly to the generation of agents they take as an input graph object and create in-place new nodes and edges. In addition, these function return the list of nuggets corresponding to the collection of interactions.
