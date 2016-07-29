@@ -125,7 +125,20 @@ An instance of the BioPAX class `Catalysis` (and `Modulation`) consists of a **c
 
 So far we extract three types of biochemical interactions:
 
-1. If the left-hand side (LHS) and the right-hand side (RHS) of the controlled chemical reaction consists only of single physical entity, and the one on LHS and the one on RHS reference to the same protein, we say that controller modifies the state of this protein, and the modification is the difference between the state flags and residue state of the LHS and RHS.
+1. If the left-hand side (LHS) and the right-hand side (RHS) of the controlled chemical reaction consists only of a single physical entity, and the one on LHS and the one on RHS reference to the same protein, we say that controller modifies the state of this protein, and the modification is the difference between the state flags and residue states of the LHS and RHS.
+
+Example:
+
+```
+Controller:
+      ER alpha/Gai/GDP/Gbeta gamma
+	  ModificationFeature: [residue modification, active]
+LHS:  Src
+RHS:  Src
+	 ModificationFeature: [O4'-phospho-L-tyrosine]@419
+```
+
+
 
 
 _Extraction of other types of interactions is not implemented on the current stage._
