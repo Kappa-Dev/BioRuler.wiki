@@ -57,6 +57,8 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 
 **Proteins and protein families**
 
+To construct the agent nodes corresponding to the proteins in the action graph we take all the instances of the `ProteinReference` BioPAX class
+
 **Small molecules and small molecule families**
 
 **Complexes and complex families**
