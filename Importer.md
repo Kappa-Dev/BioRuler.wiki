@@ -130,16 +130,48 @@ So far we extract three types of biochemical interactions:
 Example:
 
 ```
-Controller:
-      ER alpha/Gai/GDP/Gbeta gamma
+Controller: ER alpha/Gai/GDP/Gbeta gamma
 	  ModificationFeature: [residue modification, active]
 LHS:  Src
 RHS:  Src
 	 ModificationFeature: [O4'-phospho-L-tyrosine]@419
 ```
+So we construct the nugget (and add the respective nodes and edges of the action graph) where complex `ER alpha/Gai/GDP/Gbeta gamma` modifies state `phospho` of the residue with `"aa": S, "loc": 419` of the protein `Src`. 
 
+2. If the LHS  and the RHS consist of the complexes whose components reference to the same entity, but possess some modifications, we say that the controller modifies the states and the residues corresponding to the ones that differ from LHS and RHS.
 
+Example:
 
+```
+Controller: PKA Family active
+       ModificationFeature: [residue modification, active]
+LHS: GMCSF/GMR alpha/CSF2RB/JAK2 (dimer)
+RHS: GMCSF/GMR alpha/CSF2RB/JAK2 (dimer)
+       ModificationFeature: [residue modification, active]
+
+```
+
+If we have a closer look at the components:
+
+```
+Controller: PKA Family active
+       ModificationFeature: [residue modification, active]
+LHS:
+    GMCSF
+    GMR alpha
+    CSF2RB
+    JAK2 (dimer)
+RHS: 
+    GMCSF
+    GMR alpha
+    CSF2RB
+       ModificationFeature: [O-phospho-L-serine]@601
+    JAK2 (dimer)
+
+```
+So we construct the nugget (and add the respective nodes and edges of the action graph) where protein family `PKA Family active` modifies state `phospho` of the residue with `"aa": S, "loc": 601` of the protein `CSF2RB`. 
+
+3. 
 
 _Extraction of other types of interactions is not implemented on the current stage._
 
