@@ -55,9 +55,11 @@ Method `import_model` of the `BioPAXImporter` class performs the following seque
 
 ### Collection of agents
 
-**Proteins and protein families***
-***Small molecules and small molecule families***
-***Complexes and complex families***
+**Proteins and protein families**
+
+**Small molecules and small molecule families**
+
+**Complexes and complex families**
 
 ### Collection of actions
 ### Generation of agent nodes
